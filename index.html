@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nia's Portfolio | Front-End Developer</title>
+    
+    <!-- Load Tailwind CSS CDN FIRST -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FIX: Place the configuration *after* the CDN load -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-pink': '#FF69B4',
+                        'secondary-purple': '#9370DB',
+                        'bg-light': '#FFF0F5',
+                        'text-dark': '#3C096C',
+                        'accent-light': '#F8C8DC',
+                    },
+                    fontFamily: {
+                        'cursive-header': ['Sacramento', 'cursive'],
+                        'handwritten-body': ['Kalam', 'cursive'],
+                    },
+                    boxShadow: {
+                        'clean-bubble': '4px 4px 0 0 #3C096C',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- COQUETTE FONTS: Sacramento (Headers) and Kalam (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Main Background Pattern (Subtle grid) */
+        body {
+            background-color: #FFF0F5; 
+            background-image: linear-gradient(0deg, transparent 24%, rgba(147, 112, 219, 0.1) 25%, rgba(147, 112, 219, 0.1) 26%, transparent 77%), linear-gradient(90deg, transparent 24%, rgba(147, 112, 219, 0.1) 25%, rgba(147, 112, 219, 0.1) 26%, transparent 77%);
+            background-size: 25px 25px;
+            padding-bottom: 50px;
+        }
+
+        /* Styling for content boxes (Projects, About, Contact) - Clean square look */
+        .content-box {
+            border: 3px solid #3C096C;
+            background-color: white;
+            padding: 1.5rem;
+            box-shadow: 6px 6px 0 0 #FF69B4; /* Pink shadow */
+            transition: all 0.2s ease-in-out;
+            border-radius: 8px;
+        }
+        .content-box:hover {
+             box-shadow: 8px 8px 0 0 #9370DB; /* Purple shadow on hover */
+             transform: translate(-1px, -1px);
+        }
+
+        /* Styling for the bold, horizontal dividers seen in the design inspiration */
+        .horizontal-divider {
+            height: 12px;
+            width: 100%;
+            margin: 3rem 0;
+        }
+        .divider-pink {
+            background-color: #FF69B4;
+        }
+        .divider-purple {
+            background-color: #9370DB;
+        }
+
+        /* Button Styling (Clean and defined) */
+        .btn-action {
+            border: 3px solid #3C096C;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 3px 3px 0 0 #9370DB;
+            border-radius: 6px;
+        }
+        .btn-action:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 0 #FF69B4; 
+        }
+
+        /* Image Placeholder styling */
+        .img-placeholder {
+            background-color: #F8C8DC;
+            border: 2px solid #3C096C;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<!-- Apply handwritten-body globally -->
+<body class="font-handwritten-body text-text-dark min-h-screen flex flex-col">
+
+    <main class="flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6">
+        
+        <!-- Top Section (Header/Logo/Welcome) -->
+        <header class="text-center pt-10 pb-8">
+            <!-- Apply cursive-header to the main title -->
+            <div class="text-5xl font-cursive-header text-text-dark mb-4">
+                Nia's <span class="text-primary-pink">Dev Diary</span> 🎀
+            </div>
+            <p class="text-xl text-secondary-purple">Junior Front-End Developer with a focus on charming, responsive UIs.</p>
+        </header>
+        
+        <!-- Section: About Me (Personalized) -->
+        <section class="mb-12">
+            <div class="content-box text-center max-w-lg mx-auto p-8">
+                <!-- Apply cursive-header to the sub-heading -->
+                <h2 class="text-3xl font-cursive-header text-primary-pink mb-4">
+                    About Me
+                </h2>
+                <p class="text-lg text-gray-700">
+                    ♡♡Hi! I'm Nia. Welcome to my front-end dev diary (basically my portfolio). I consider myself a very creative person who loves making things look visually appealing, and I find that coding helps me accomplish that. While I do have a coding background, it has been a while. So these projects that you'll see are just me getting back into the game so to speak.
+                </p>
+                <p class="text-lg text-gray-700 mt-2">
+                    Some fun facts about me (other than the fact that I like coding): I love the color pink. I am a musical theater lover. I love to read, eat good food, shopping, listening to some good music, and spending time with my friends. Also, I am currently in grad school getting my Master's in Bioinformatics!
+                </p>
+                <p class="text-lg text-gray-700 mt-2 font-semibold">
+                    My Core Stack: HTML5, CSS3/Tailwind, and JavaScript/React.
+                </p>
+            </div>
+        </section>
+
+        <!-- Horizontal Divider 1 (Pink/Purple Bar) -->
+        <div class="horizontal-divider flex">
+            <div class="divider-pink w-1/3"></div>
+            <div class="divider-purple w-1/3"></div>
+            <div class="divider-pink w-1/3"></div>
+        </div>
+        
+        <!-- Section: My Projects (Mimics the "Services Offered" cards) -->
+        <section id="projects" class="py-6">
+            <!-- Apply cursive-header to the section title -->
+            <h2 class="text-3xl font-cursive-header text-center text-text-dark mb-8">
+                My Projects
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                <!-- Project 1: Cherry Crush Game -->
+                <a href="#demo-link-cherry-crush" target="_blank" class="content-box hover:bg-accent-light/50 block text-center">
+                    <div class="w-20 h-20 mx-auto mb-3 img-placeholder flex items-center justify-center">
+                        <i data-lucide="cherry" class="w-8 h-8 text-primary-pink"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-text-dark">Cherry Crush Game</h3>
+                    <p class="text-sm text-gray-600 mt-1">Vanilla JS Game Logic, Grid State</p>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="text-xs font-semibold py-1 px-3 bg-primary-pink text-white rounded-full">LIVE DEMO</span>
+                        <span class="text-xs font-semibold py-1 px-3 bg-secondary-purple text-white rounded-full">VANILLA JS</span>
+                    </div>
+                </a>
+
+                <!-- Project 2: Teddy Bear Pomodoro App -->
+                <a href="#demo-link-pomodoro" target="_blank" class="content-box hover:bg-accent-light/50 block text-center">
+                    <div class="w-20 h-20 mx-auto mb-3 img-placeholder flex items-center justify-center">
+                        <i data-lucide="clock" class="w-8 h-8 text-secondary-purple"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-text-dark">Pomodoro Web App</h3>
+                    <p class="text-sm text-gray-600 mt-1">React Hooks, Component State</p>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <span class="text-xs font-semibold py-1 px-3 bg-primary-pink text-white rounded-full">LIVE DEMO</span>
+                        <span class="text-xs font-semibold py-1 px-3 bg-secondary-purple text-white rounded-full">REACT/TAILWIND</span>
+                    </div>
+                </a>
+                
+            </div>
+            
+            <div class="text-center mt-8">
+                <a href="https://github.com/chloe-dev" target="_blank" class="inline-flex items-center bg-secondary-purple text-white px-6 py-2 font-semibold btn-action hover:bg-primary-pink">
+                    View Full Codebase <i data-lucide="github" class="w-4 h-4 ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Horizontal Divider 2 (Purple/Pink Bar) -->
+        <div class="horizontal-divider flex">
+            <div class="divider-purple w-1/4"></div>
+            <div class="divider-pink w-1/2"></div>
+            <div class="divider-purple w-1/4"></div>
+        </div>
+
+        <!-- Section: Let's Connect (Functional Form) -->
+        <section id="contact" class="pb-10">
+            <!-- Apply cursive-header to the section title -->
+            <h2 class="text-3xl font-cursive-header text-center text-text-dark mb-8">
+                Let's Collaborate!
+            </h2>
+
+            <div class="content-box max-w-xl mx-auto p-6">
+                <p class="mb-4 text-center text-gray-700 font-medium">Have a small project, bug fix, or just want to say hi?</p>
+                
+                <!-- 
+                    *** CRITICAL UPDATE FOR EMAIL DELIVERY ***
+                    
+                    1. Update the 'action' URL below to your actual Formspree endpoint. 
+                    2. To get your endpoint: Sign up for Formspree, create a new form, and copy the URL provided.
+                -->
+                <form action="https://formspree.io/f/meovoegk" method="POST" class="space-y-4">
+                    <!-- The hidden input is for Formspree to automatically reply to the sender's email -->
+                    <input type="text" name="name" placeholder="Your Name" class="w-full p-2 border-2 border-text-dark rounded-md focus:ring-primary-pink focus:border-primary-pink outline-none shadow-sm" required>
+                    <input type="email" name="_replyto" placeholder="Your Email" class="w-full p-2 border-2 border-text-dark rounded-md focus:ring-primary-pink focus:border-primary-pink outline-none shadow-sm" required>
+                    <textarea name="message" placeholder="Let's Chat!" rows="4" class="w-full p-2 border-2 border-text-dark rounded-md focus:ring-primary-pink focus:border-primary-pink outline-none shadow-sm" required></textarea>
+                    
+                    <button type="submit" class="w-full py-3 font-bold bg-primary-pink text-white btn-action hover:bg-secondary-purple">
+                        Send Message <i data-lucide="send" class="inline-block w-4 h-4 ml-2"></i>
+                    </button>
+                    <p class="text-center text-sm text-gray-500 mt-2">Powered by Formspree to ensure I receive your note.</p>
+                </form>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-text-dark text-accent-light text-center p-4 text-sm w-full">
+        <p>&copy; 2025 Nia.dev. Handcrafted with love and <span class="text-primary-pink">Code</span>. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Portfolio ready to impress!');
+        });
+    </script>
+</body>
+</html>
